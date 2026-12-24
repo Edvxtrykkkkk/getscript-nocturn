@@ -25,7 +25,6 @@ A Luau UI for searching, saving and running [ScriptBlox](https://scriptblox.com)
 - Run, edit and copy scripts
 - Favorites and run history
 - JSON view with copy and download
-- Resizable panel
 
 ## GetScript
 
