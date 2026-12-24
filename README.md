@@ -16,6 +16,8 @@
 
 A Luau UI for searching, saving and running [ScriptBlox](https://scriptblox.com) scripts in a Roblox executor.
 
+**Powered by [ScriptBlox.com](https://scriptblox.com)**
+
 ## Features
 
 - Trending and latest scripts
@@ -51,33 +53,40 @@ Chasse-Scriptblox/
 
 Base URL: `https://scriptblox.com` ([official docs](https://docs.scriptblox.com/docs/introduction))
 
-```http
-GET /api/script/fetch?page=1&max=10
-GET /api/script/search?q=aimbot&page=1&max=10
-GET /api/script/trending
-GET /api/script/{slug}
-```
+| Endpoint | Used for |
+| --- | --- |
+| `GET /api/script/fetch?page=1&max=10` | Latest scripts |
+| `GET /api/script/search?q=aimbot&page=1&max=10` | Search |
+| `GET /api/script/trending` | Trending scripts and games (no parameters) |
+| `GET /api/script/{slug}` | Script details |
+| `GET /api/script/raw/{slug}` | Fallback when the details have no script source |
+
+### Parameters
+
+| Parameter | Values | Endpoint |
+| --- | --- | --- |
+| `q` | search keyword (required) | search |
+| `page` | page number | fetch, search |
+| `max` | 1–20 | fetch, search |
+| `mode` | `free`, `paid` | fetch, search |
+| `verified`, `key`, `universal`, `patched` | `1`, `0` | fetch, search |
+| `strict` | `true`, `false` | search |
+| `sortBy` | `updatedAt`, `createdAt`, `views`, `likeCount`, `dislikeCount` | fetch, search |
+| `sortBy` | `accuracy` | search |
+| `order` | `asc`, `desc` | fetch, search |
+
+### Executor functions
 
 | Function | Used for |
 | --- | --- |
 | `request` | API calls (required) |
+| `loadstring` | Running scripts |
 | `clip` | Copy buttons |
 | `gethui`, `protect` | Hiding the GUI (optional) |
 | `writefile`, `readfile`, `isfile` | Favorites, history, downloads |
 | `isfolder`, `makefolder`, `listfiles` | Storage folders |
 | `delfile`, `delfolder` | Removing cache and old files |
 | `getcustomasset` | Images and logo |
-
-| Parameter | Values |
-| --- | --- |
-| `q` | search keyword |
-| `page` | page number |
-| `max` | 1–20 |
-| `mode` | `free`, `paid` |
-| `verified`, `key`, `universal`, `patched` | `1`, `0` |
-| `strict` | `true`, `false` |
-| `sortBy` | `updatedAt`, `createdAt`, `views`, `likeCount`, `dislikeCount`, `accuracy` (search only) |
-| `order` | `asc`, `desc` |
 
 ## JSON Output
 
@@ -118,19 +127,19 @@ Also used by Trending, Latest, Favorite and History, with `view` set to `trendin
         "script": "print('hello')",
         "features": "",
         "tags": [
-          {
-            "name": "example"
-          }
+          "example"
         ],
         "key_link": null,
         "discord": null,
         "visibility": "public",
         "created_at": "2026-01-01T00:00:00.000Z",
-        "last_bump": "2026-01-02T00:00:00.000Z",
+        "updated_at": "2026-01-02T00:00:00.000Z",
+        "last_bump": "",
         "matched": [],
         "owner": {
           "verified": false,
           "username": "example_user",
+          "status": "",
           "profile_picture": "https://scriptblox.com/images/profile/example.png"
         }
       }
@@ -140,9 +149,11 @@ Also used by Trending, Latest, Favorite and History, with `view` set to `trendin
 }
 ```
 
+`game_id`, `owner` and `key_link` come from the script details, so they are `null` until the details are loaded. `is_hub`, `discord` and `last_bump` are not listed in the official docs and keep their default values when the API does not send them.
+
 ### Home
 
-`latest` and `trending` hold script objects like the one above. Script details are not fetched here, so `owner`, `key_link` and `discord` are `null`.
+`latest` and `trending` hold script objects like the one above. Script details are not fetched here, so `game_id`, `owner`, `key_link` and `discord` are `null`.
 
 ```json
 {
@@ -168,8 +179,8 @@ Also used by Trending, Latest, Favorite and History, with `view` set to `trendin
     "total": 1,
     "games": [
       {
-        "count": 3,
         "image": "https://scriptblox.com/images/script/example.png",
+        "count": 3,
         "name": "Example Game"
       }
     ],
