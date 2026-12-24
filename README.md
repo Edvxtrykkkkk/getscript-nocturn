@@ -1,4 +1,18 @@
-# ScriptBlox | Nocturn
+<p align="center">
+  <img src="https://files.catbox.moe/gb509k.png" alt="ScriptBlox preview" width="100%">
+</p>
+
+<h1 align="center">
+  <img src="https://files.catbox.moe/i7a0eo.ico" alt="ScriptBlox logo" width="32" height="32">
+  ScriptBlox - Nocturn
+</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Luau-00A2FF?style=flat-square&logo=lua&logoColor=white" alt="Luau">
+  <img src="https://img.shields.io/badge/Platform-Roblox-232527?style=flat-square&logo=roblox&logoColor=white" alt="Platform: Roblox">
+  <img src="https://img.shields.io/badge/Type-Executor%20UI-8B5CF6?style=flat-square" alt="Type: Executor UI">
+  <img src="https://img.shields.io/badge/API-ScriptBlox-0078D7?style=flat-square" alt="API: ScriptBlox">
+</p>
 
 A Luau UI for searching, saving and running [ScriptBlox](https://scriptblox.com) scripts in a Roblox executor.
 
@@ -13,21 +27,22 @@ A Luau UI for searching, saving and running [ScriptBlox](https://scriptblox.com)
 
 ## GetScript
 
-`Scriptblox.lua` in your executor's then run:
+Copy this line and run it in your executor:
 
 ```lua
-loadstring(readfile("Scriptblox.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Edvxtrykkkkk/getscript-nocturn/refs/heads/main/Scriptblox.lua"))()
 ```
 
 ## Storage
 
 ```text
 Chasse-Scriptblox/
-├── Favorite/               # saved scripts, one .json each
+├── Favorite/
+│   ├── favorite1.json      # saved scripts (up to 2000 lines per file)
+│   └── favorite2.json      # created when favorite1 is full
 ├── game_image/             # image cache, cleared on close
 ├── image/                  # image cache, cleared on close
-├── history.json            # search history (max 20)
-├── run_history.json        # executed scripts (max 20)
+├── history.json            # search history and executed scripts (max 20 each)
 ├── scriptblox_data1.json   # downloads (data1, data2, ...)
 └── logo.png
 ```
@@ -50,7 +65,7 @@ GET /api/script/{slug}
 | `gethui`, `protect` | Hiding the GUI (optional) |
 | `writefile`, `readfile`, `isfile` | Favorites, history, downloads |
 | `isfolder`, `makefolder`, `listfiles` | Storage folders |
-| `delfile`, `delfolder` | Removing favorites and cache |
+| `delfile`, `delfolder` | Removing cache and old files |
 | `getcustomasset` | Images and logo |
 
 | Parameter | Values |
@@ -66,7 +81,7 @@ GET /api/script/{slug}
 
 ## JSON Output
 
-Shown in the **Data** tab. Values below are placeholders.
+Shown in the **Output** tab. Values below are placeholders.
 
 ### Search
 
